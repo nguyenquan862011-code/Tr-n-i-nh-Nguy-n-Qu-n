@@ -1,0 +1,309 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition for TamGiangPhysics:
+ * Muted Lavender & Deep Navy Premium Education Palette
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Specific TamGiang Physics brand tokens */
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-main: var(--brand-main);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-emerald: var(--brand-emerald);
+  --color-brand-navy: var(--brand-navy);
+  --color-surface-primary: var(--surface-primary);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-card: var(--surface-card);
+  --color-surface-highlight: var(--surface-highlight);
+  --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-header-bg: var(--header-bg);
+  --color-header-border: var(--header-border);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Light Mode: Calm Muted Lavender + Soft Lavender-White Cards + Deep Navy + Jade */
+  --surface-primary: #ddd8ef;
+  --surface-secondary: #eae8f5;
+  --surface-card: #fcfbfd;
+  --surface-highlight: #e6f4f0;
+  --brand-deep: #4a31c4;
+  --brand-main: #5b3fe0;
+  --brand-soft: #7055f0;
+  --brand-emerald: #169e7b;
+  --brand-lime: #22b88d;
+  --brand-navy: #161c42;
+  --brand-blue: #4f46e5;
+  --brand-cyan: #6d5ce8;
+  --text-primary: #181f44;
+  --text-muted: #5d6286;
+  --border-subtle: #dcd8ee;
+
+  /* Top Navigation Bar in Light Mode */
+  --header-bg: #ece9f7;
+  --header-border: #c6bee3;
+  --header-text: #181f44;
+
+  /* Standard semantic variables for Light Mode */
+  --background: #ddd8ef;
+  --foreground: #181f44;
+  --card: #f7f5fc;
+  --card-foreground: #181f44;
+  --popover: #fbfafe;
+  --popover-foreground: #181f44;
+  --primary: #5b3fe0;
+  --primary-foreground: #ffffff;
+  --secondary: #eae8f5;
+  --secondary-foreground: #181f44;
+  --muted: #e3def4;
+  --muted-foreground: #5d6286;
+  --accent: #e8e4fb;
+  --accent-foreground: #4a31c4;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #c6bee3;
+  --input: #c6bee3;
+  --ring: #5b3fe0;
+
+  /* Curriculum Sidebar: Deep Indigo Navy */
+  --sidebar: #151b3f;
+  --sidebar-foreground: #e8e7f6;
+  --sidebar-primary: #5b3fe0;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #232a5c;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2c3366;
+  --sidebar-ring: #7055f0;
+
+  /* Lab tokens mapped cleanly to Lavender-Navy Design System */
+  --lab-deep: #151b3f;
+  --lab-green: #169e7b;
+  --lab-lime: #22b88d;
+  --lab-purple: #5b3fe0;
+  --lab-paper: #ddd8ef;
+  --lab-surface: #f7f5fc;
+  --lab-line: #c6bee3;
+  --lab-ink: #181f44;
+  --lab-subtle: #5d6286;
+  --lab-tint: #eae8f5;
+  --lab-on-deep: #f5f4fc;
+  --kind-theory: #5b3fe0;
+  --kind-example: #d97706;
+  --kind-exercise: #169e7b;
+  --kind-practice: #7c3aed;
+}
+
+.dark {
+  /* Dark Mode: Deep Indigo-Slate + Muted Violet + Jade */
+  --surface-primary: #0e1126;
+  --surface-secondary: #141834;
+  --surface-card: #191e3f;
+  --surface-highlight: #212752;
+  --brand-deep: #5b3fe0;
+  --brand-main: #7d65f6;
+  --brand-soft: #a794ff;
+  --brand-emerald: #28c194;
+  --brand-lime: #34d399;
+  --brand-navy: #10142d;
+  --brand-blue: #818cf8;
+  --brand-cyan: #a78bfa;
+  --text-primary: #edebf8;
+  --text-muted: #a2a6c8;
+  --border-subtle: #2d335e;
+
+  /* Header in Dark Mode */
+  --header-bg: #121632;
+  --header-border: #2d335e;
+  --header-text: #edebf8;
+
+  /* Standard semantic variables for Dark Mode */
+  --background: #0e1126;
+  --foreground: #edebf8;
+  --card: #191e3f;
+  --card-foreground: #edebf8;
+  --popover: #191e3f;
+  --popover-foreground: #edebf8;
+  --primary: #7d65f6;
+  --primary-foreground: #ffffff;
+  --secondary: #141834;
+  --secondary-foreground: #edebf8;
+  --muted: #141834;
+  --muted-foreground: #a2a6c8;
+  --accent: #212752;
+  --accent-foreground: #c4b8ff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #2d335e;
+  --input: #2d335e;
+  --ring: #7d65f6;
+
+  --sidebar: #10142d;
+  --sidebar-foreground: #edebf8;
+  --sidebar-primary: #7d65f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1d234a;
+  --sidebar-accent-foreground: #edebf8;
+  --sidebar-border: #2a305b;
+  --sidebar-ring: #7d65f6;
+
+  /* Lab tokens mapped cleanly to Dark Mode */
+  --lab-deep: #10142d;
+  --lab-green: #28c194;
+  --lab-lime: #34d399;
+  --lab-purple: #7d65f6;
+  --lab-paper: #0e1126;
+  --lab-surface: #191e3f;
+  --lab-line: #2d335e;
+  --lab-ink: #edebf8;
+  --lab-subtle: #a2a6c8;
+  --lab-tint: #212752;
+  --lab-on-deep: #edebf8;
+  --kind-theory: #818cf8;
+  --kind-example: #fbbf24;
+  --kind-exercise: #28c194;
+  --kind-practice: #c084fc;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    font-family:
+      "Plus Jakarta Sans",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  code,
+  kbd,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Soft Lavender Card Elevation & Depth */
+.science-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow:
+    0 4px 16px -4px rgba(24, 31, 68, 0.06),
+    0 1px 3px -1px rgba(91, 63, 224, 0.05);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.science-card:hover {
+  border-color: #b7abef;
+  box-shadow:
+    0 12px 28px -8px rgba(91, 63, 224, 0.14),
+    0 2px 6px -2px rgba(24, 31, 68, 0.06);
+}
+
+.dark .science-card:hover {
+  border-color: rgba(125, 101, 246, 0.45);
+  box-shadow: 0 10px 28px -6px rgba(125, 101, 246, 0.22);
+}
+
+/* Critical: Never invert, filter, or hue-shift raw physics experiments */
+canvas,
+svg.physics-raw,
+.optical-chamber,
+.simulation-canvas,
+video,
+iframe {
+  filter: none !important;
+}
+
+/* Subtle Lavender-Purple & Jade Scientific Gradient Text */
+.text-gradient-science {
+  background: linear-gradient(135deg, #5b3fe0 0%, #3b4cca 55%, #169e7b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .text-gradient-science {
+  background: linear-gradient(135deg, #a794ff 0%, #7d65f6 55%, #28c194 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Glass Card utility */
+.glass-card {
+  background: color-mix(in srgb, var(--color-card) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
