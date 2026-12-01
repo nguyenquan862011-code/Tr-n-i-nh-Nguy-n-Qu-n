@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main, arena/**]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # No lockfile peer resolution is configured; install the same way as locally.
+      - name: Install
+        run: npm ci --legacy-peer-deps || npm i --legacy-peer-deps
+
+      - name: Test
+        run: npx vitest run
+
+      - name: Build
+        run: npm run build
