@@ -11,7 +11,9 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
   nitro: {
-    preset: "node-server",
+    // On Netlify builds (NETLIFY=true) emit a Netlify Functions server + static assets in dist/;
+    // everywhere else keep the existing Node server output.
+    preset: process.env.NETLIFY === "true" ? "netlify" : "node-server",
   },
   vite: {
     server: {
