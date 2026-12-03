@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { Footer } from "@/components/footer";
 import { ExperimentPhoto } from "@/components/experiment-photo";
+import { LabWorkbench } from "@/components/lab-workbench";
 import { getLessonByPath } from "@/data/curriculum";
 import {
   THPT_LABS,
@@ -98,13 +99,13 @@ function ThptLabPage() {
     getDefaultLearningState(),
   );
 
-  // Số liệu học sinh tự nhập cho bài đang chọn — khởi tạo bằng số liệu gợi ý
-  // để bảng sai số có nội dung ngay ở lần render đầu (cả SSR).
-  const [readingsInput, setReadingsInput] = useState<string>(() =>
-    THPT_LABS[0]!.sampleReadings.join("; "),
-  );
-  const [instrumentErrorInput, setInstrumentErrorInput] = useState<string>(() =>
-    String(THPT_LABS[0]!.defaultInstrumentError),
+  // Sổ số liệu của bài đang chọn — nguồn dữ liệu duy nhất cho máy tính sai số.
+  // Khởi tạo bằng số liệu gợi ý để bảng có nội dung ngay lần render đầu (kể cả SSR).
+  const [readingsByLab, setReadingsByLab] = useState<Record<string, number[]>>(() => ({
+    [THPT_LABS[0]!.id]: [...THPT_LABS[0]!.sampleReadings],
+  }));
+  const [instrumentError, setInstrumentError] = useState<number>(
+    () => THPT_LABS[0]!.defaultInstrumentError,
   );
   const [loadedLabId, setLoadedLabId] = useState<string>(THPT_LABS[0]!.id);
 
@@ -127,31 +128,37 @@ function ThptLabPage() {
     [filteredLabs, selectedLabId],
   );
 
-  // Khi chọn bài khác: nạp lại bộ số liệu gợi ý của bài đó
+  // Khi chọn bài khác: nạp bộ số liệu gợi ý của bài đó (giữ số liệu đã đo của bài cũ)
   useEffect(() => {
     if (loadedLabId === activeLab.id) return;
     setLoadedLabId(activeLab.id);
-    setReadingsInput(activeLab.sampleReadings.join("; "));
-    setInstrumentErrorInput(String(activeLab.defaultInstrumentError));
+    setReadingsByLab((prev) =>
+      prev[activeLab.id] ? prev : { ...prev, [activeLab.id]: [...activeLab.sampleReadings] },
+    );
+    setInstrumentError(activeLab.defaultInstrumentError);
   }, [activeLab, loadedLabId]);
 
-  const parsedReadings = useMemo(() => {
-    const raw = readingsInput
-      .split(/[;,\n\t]+/)
-      .map((chunk) => chunk.trim().replace(",", "."))
-      .filter((chunk) => chunk.length > 0)
-      .map((chunk) => Number.parseFloat(chunk));
-    return raw.filter((v) => Number.isFinite(v));
-  }, [readingsInput]);
+  const readings = useMemo(
+    () => readingsByLab[activeLab.id] ?? [],
+    [readingsByLab, activeLab.id],
+  );
 
-  const parsedInstrumentError = useMemo(() => {
-    const v = Number.parseFloat(instrumentErrorInput.replace(",", "."));
-    return Number.isFinite(v) && v > 0 ? v : 0;
-  }, [instrumentErrorInput]);
+  const setReadings = (next: number[] | ((prev: number[]) => number[])) => {
+    setReadingsByLab((prev) => {
+      const current = prev[activeLab.id] ?? [];
+      const value = typeof next === "function" ? next(current) : next;
+      return { ...prev, [activeLab.id]: value };
+    });
+  };
+
+  const parsedReadings = useMemo(
+    () => readings.filter((v) => Number.isFinite(v)),
+    [readings],
+  );
 
   const stats = useMemo(
-    () => computeLabMeasurementStats(parsedReadings, parsedInstrumentError),
-    [parsedReadings, parsedInstrumentError],
+    () => computeLabMeasurementStats(parsedReadings, instrumentError),
+    [parsedReadings, instrumentError],
   );
 
   const isCompleted = learningState.completedLabs.includes(activeLab.id);
@@ -162,8 +169,20 @@ function ThptLabPage() {
   const domainMeta = getDomainMeta(activeLab.domain);
 
   const handleResetReadings = () => {
-    setReadingsInput(activeLab.sampleReadings.join("; "));
-    setInstrumentErrorInput(String(activeLab.defaultInstrumentError));
+    setReadings([...activeLab.sampleReadings]);
+    setInstrumentError(activeLab.defaultInstrumentError);
+  };
+
+  const handleAddReading = (value: number) => {
+    setReadings((prev) => [...prev, value]);
+  };
+
+  const handleClearReadings = () => {
+    setReadings([]);
+  };
+
+  const handleApplyAllReadings = (values: number[]) => {
+    setReadings(values);
   };
 
   const handleMarkCompleted = () => {
@@ -516,6 +535,18 @@ function ThptLabPage() {
                 )}
               </div>
 
+              {/* Lab workbench: run the model, record readings */}
+              <LabWorkbench
+                lab={activeLab}
+                instrumentError={instrumentError}
+                onInstrumentErrorChange={setInstrumentError}
+                readings={readings}
+                onAddReading={handleAddReading}
+                onClearReadings={handleClearReadings}
+                onLoadSampleData={handleResetReadings}
+                onApplyAllReadings={handleApplyAllReadings}
+              />
+
               {/* Measurement & uncertainty calculator */}
               <div className="space-y-4 rounded-2xl border border-border bg-card p-6 shadow-sm">
                 <div className="flex flex-col justify-between gap-2 border-b border-border pb-3 sm:flex-row sm:items-center">
@@ -542,48 +573,42 @@ function ThptLabPage() {
                 </div>
 
                 <p className="text-xs leading-relaxed text-muted-foreground">
-                  Nhập các giá trị đo <strong className="text-foreground">{activeLab.measurementName}</strong>{" "}
-                  (đơn vị <span className="font-mono">{activeLab.measurementUnit}</span>), cách nhau
-                  bằng dấu <code className="rounded bg-secondary px-1 font-mono">;</code> hoặc dấu
-                  phẩy. Số liệu hiện có là <em>gợi ý minh họa</em> — hãy thay bằng số bạn tự đo.
+                  Số liệu <strong className="text-foreground">{activeLab.measurementName}</strong> (đơn
+                  vị <span className="font-mono">{activeLab.measurementUnit}</span>) được lấy trực
+                  tiếp từ <em>Sổ ghi số liệu</em> ở máy chạy thí nghiệm phía trên — mỗi lần bấm “Đo”
+                  là một dòng được thêm vào. Số liệu mẫu chỉ là gợi ý minh họa.
                 </p>
 
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <label className="space-y-1 sm:col-span-2">
+                  <div className="space-y-1 rounded-lg border border-border bg-secondary/35 p-2.5 sm:col-span-2">
                     <span className="block text-xs font-medium text-foreground">
-                      Các lần đo ({activeLab.measurementUnit})
+                      Sổ số liệu hiện tại ({parsedReadings.length} lần đo)
                     </span>
-                    <textarea
-                      rows={2}
-                      value={readingsInput}
-                      onChange={(e) => setReadingsInput(e.target.value)}
-                      placeholder="Ví dụ: 33.1; 32.9; 33.2"
-                      className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-foreground"
-                    />
-                  </label>
+                    <p className="font-mono text-[11px] leading-relaxed break-all text-muted-foreground">
+                      {parsedReadings.length === 0
+                        ? "— chưa có số liệu —"
+                        : parsedReadings.map((v) => v.toLocaleString("vi-VN")).join(" · ")}
+                    </p>
+                  </div>
 
-                  <label className="space-y-1">
+                  <div className="space-y-1">
                     <span className="block text-xs font-medium text-foreground">
                       Sai số dụng cụ Δ<sub>dc</sub>
                     </span>
-                    <input
-                      type="number"
-                      step="0.001"
-                      min="0"
-                      value={instrumentErrorInput}
-                      onChange={(e) => setInstrumentErrorInput(e.target.value)}
-                      className="w-full rounded-lg border border-border bg-background px-2.5 py-1.5 font-mono text-xs text-foreground"
-                    />
+                    <div className="rounded-lg border border-border bg-secondary/45 px-2.5 py-1.5 font-mono text-xs font-bold text-foreground tabular-nums">
+                      {instrumentError.toLocaleString("vi-VN")} {activeLab.measurementUnit}
+                    </div>
                     <span className="block text-[10px] text-muted-foreground">
-                      Gợi ý: {activeLab.defaultInstrumentError} {activeLab.measurementUnit}
+                      Chỉnh ở máy chạy thí nghiệm phía trên · gợi ý{" "}
+                      {activeLab.defaultInstrumentError} {activeLab.measurementUnit}
                     </span>
-                  </label>
+                  </div>
                 </div>
 
                 {parsedReadings.length === 0 || !stats ? (
                   <div className="flex items-center gap-2 rounded-xl border border-border bg-secondary/40 px-3.5 py-2.5 text-xs text-muted-foreground">
                     <Info className="size-4 shrink-0" />
-                    Chưa có số liệu hợp lệ. Hãy nhập ít nhất một giá trị đo.
+                    Chưa có số liệu. Hãy bấm “Đo 1 lần” hoặc “Đo 10 lần” ở máy chạy thí nghiệm phía trên.
                   </div>
                 ) : (
                   <>
