@@ -54,7 +54,7 @@ describe("Lưu trữ Bài làm & Lịch sử Kết quả (Submission Service)", 
 
     const history = getSubmissionsHistory("lop-10/co-hoc-phan-1/chu-de-1/bai-1/3-bai-tap");
     expect(history.length).toBe(1);
-    expect(history[0].id).toBe(saved.id);
+    expect(history[0]!.id).toBe(saved.id);
   });
 
   it("cho phép xóa lịch sử khi cần", () => {

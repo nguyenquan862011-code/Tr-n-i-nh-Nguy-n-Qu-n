@@ -199,7 +199,7 @@ describe("TamGiangPhysics Design System & Audio System", () => {
       );
 
       expect(pdTracks.length).toBe(1);
-      expect(pdTracks[0].title).toContain("Nocturne in E-flat major");
+      expect(pdTracks[0]!.title).toContain("Nocturne in E-flat major");
 
       expect(unverifiedTracks.length).toBeGreaterThanOrEqual(4);
       expect(unverifiedTracks.every((t) => t.licenseType === "unverified")).toBe(true);
@@ -208,15 +208,15 @@ describe("TamGiangPhysics Design System & Audio System", () => {
     it("supports keyword search across track title, artist, composer, and genre", () => {
       const satieSearch = manager.filterTracks({ search: "Satie" });
       expect(satieSearch.length).toBe(1);
-      expect(satieSearch[0].id).toBe("track-satie-gymnopedie-1");
+      expect(satieSearch[0]!.id).toBe("track-satie-gymnopedie-1");
 
       const chopinSearch = manager.filterTracks({ search: "Frédéric" });
       expect(chopinSearch.length).toBe(1);
-      expect(chopinSearch[0].id).toBe("track-chopin-nocturne-op9no2");
+      expect(chopinSearch[0]!.id).toBe("track-chopin-nocturne-op9no2");
 
       const bachSearch = manager.filterTracks({ search: "Cello" });
       expect(bachSearch.length).toBe(1);
-      expect(bachSearch[0].id).toBe("track-bach-cello-suite-1");
+      expect(bachSearch[0]!.id).toBe("track-bach-cello-suite-1");
 
       const focusSearch = manager.filterTracks({ search: "Deep Focus" });
       expect(focusSearch.length).toBeGreaterThanOrEqual(1);
@@ -233,7 +233,7 @@ describe("TamGiangPhysics Design System & Audio System", () => {
         search: "Bach",
       });
       expect(combined.length).toBe(1);
-      expect(combined[0].id).toBe("track-bach-cello-suite-1");
+      expect(combined[0]!.id).toBe("track-bach-cello-suite-1");
 
       // Unavailable + CC BY 3.0 should be empty because CC BY tracks are available
       const emptyCombined = manager.filterTracks({
@@ -270,7 +270,7 @@ describe("TamGiangPhysics Design System & Audio System", () => {
       const ssrDefault = getDefaultAudioState();
       const hydratedManager = new BackgroundAudioManager();
 
-      expect(ssrDefault.currentTrack.id).toBe(APP_CONFIG.backgroundAudio.playlist[0].id);
+      expect(ssrDefault.currentTrack.id).toBe(APP_CONFIG.backgroundAudio.playlist[0]!.id);
       expect(ssrDefault.volume).toBe(APP_CONFIG.backgroundAudio.defaultVolume);
       expect(ssrDefault.isEnabled).toBe(true);
       expect(ssrDefault.isMuted).toBe(false);

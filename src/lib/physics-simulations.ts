@@ -325,11 +325,11 @@ export interface ProjectileSummary {
 }
 
 export function computeProjectilePhysics(params: Record<string, number>): ProjectileSummary {
-  const v0 = params.v0 ?? 18;
-  const alphaRad = ((params.alpha ?? 45) * Math.PI) / 180;
-  const h0 = params.h0 ?? 0;
-  const g = params.g ?? 9.8;
-  const drag = params.drag ?? 0;
+  const v0 = params["v0"] ?? 18;
+  const alphaRad = ((params["alpha"] ?? 45) * Math.PI) / 180;
+  const h0 = params["h0"] ?? 0;
+  const g = params["g"] ?? 9.8;
+  const drag = params["drag"] ?? 0;
 
   const vx0 = v0 * Math.cos(alphaRad);
   const vy0 = v0 * Math.sin(alphaRad);
@@ -429,10 +429,10 @@ export interface SpringSummary {
 }
 
 export function computeSpringPhysics(params: Record<string, number>): SpringSummary {
-  const m = params.m ?? 0.4;
-  const k = params.k ?? 40;
-  const A = params.A ?? 10; // cm
-  const gamma = params.damping ?? 0;
+  const m = params["m"] ?? 0.4;
+  const k = params["k"] ?? 40;
+  const A = params["A"] ?? 10; // cm
+  const gamma = params["damping"] ?? 0;
 
   const omega0 = Math.sqrt(k / m);
   const omega = Math.sqrt(Math.max(0.01, omega0 * omega0 - gamma * gamma));
@@ -478,9 +478,9 @@ export interface GasSummary {
 
 export function computeIdealGasPhysics(params: Record<string, number>): GasSummary {
   const R = 8.314;
-  const n = params.n ?? 1.0;
-  const T = params.T ?? 300;
-  const vL = params.V ?? 25;
+  const n = params["n"] ?? 1.0;
+  const T = params["T"] ?? 300;
+  const vL = params["V"] ?? 25;
   const vM3 = vL * 1e-3;
   const pPa = (n * R * T) / vM3;
   const pressureKPa = pPa / 1000;
@@ -523,11 +523,11 @@ export interface CircuitSummary {
 }
 
 export function computeCircuitPhysics(params: Record<string, number>): CircuitSummary {
-  const E = params.E ?? 12;
-  const r = params.r ?? 2;
-  const R1 = params.R1 ?? 4;
-  const R2 = params.R2 ?? 6;
-  const isParallel = (params.mode ?? 0) >= 0.5;
+  const E = params["E"] ?? 12;
+  const r = params["r"] ?? 2;
+  const R1 = params["R1"] ?? 4;
+  const R2 = params["R2"] ?? 6;
+  const isParallel = (params["mode"] ?? 0) >= 0.5;
 
   const rExt = isParallel ? (R1 * R2) / (R1 + R2) : R1 + R2;
   const iTotal = E / (rExt + r);
@@ -571,11 +571,11 @@ export interface LensSummary {
 }
 
 export function computeThinLensPhysics(params: Record<string, number>): LensSummary {
-  const isDiverging = (params.isDiverging ?? 0) >= 0.5;
-  const fAbs = params.fAbs ?? 20;
+  const isDiverging = (params["isDiverging"] ?? 0) >= 0.5;
+  const fAbs = params["fAbs"] ?? 20;
   const f = isDiverging ? -fAbs : fAbs;
-  const d = params.d ?? 30;
-  const h = params.h ?? 4;
+  const d = params["d"] ?? 30;
+  const h = params["h"] ?? 4;
 
   if (Math.abs(d - f) < 1e-6) {
     return {

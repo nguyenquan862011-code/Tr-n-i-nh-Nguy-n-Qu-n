@@ -11,11 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CongThucRouteImport } from './routes/cong-thuc'
-import { Route as MoPhongRouteImport } from './routes/mo-phong'
 import { Route as TaiLieuRouteImport } from './routes/tai-lieu'
 import { Route as ThiNghiemKinhDienRouteImport } from './routes/thi-nghiem-kinh-dien'
+import { Route as ThiNghiemThptRouteImport } from './routes/thi-nghiem-thpt'
 import { Route as ThietKeThiNghiemRouteImport } from './routes/thiet-ke-thi-nghiem'
 import { Route as VdcRouteImport } from './routes/vdc'
+import { Route as MoPhongIndexRouteImport } from './routes/mo-phong_.index'
 import { Route as MoPhongSplatRouteImport } from './routes/mo-phong_.$'
 
 const IndexRoute = IndexRouteImport.update({
@@ -28,11 +29,6 @@ const CongThucRoute = CongThucRouteImport.update({
   path: '/cong-thuc',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MoPhongRoute = MoPhongRouteImport.update({
-  id: '/mo-phong',
-  path: '/mo-phong',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const TaiLieuRoute = TaiLieuRouteImport.update({
   id: '/tai-lieu',
   path: '/tai-lieu',
@@ -41,6 +37,11 @@ const TaiLieuRoute = TaiLieuRouteImport.update({
 const ThiNghiemKinhDienRoute = ThiNghiemKinhDienRouteImport.update({
   id: '/thi-nghiem-kinh-dien',
   path: '/thi-nghiem-kinh-dien',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThiNghiemThptRoute = ThiNghiemThptRouteImport.update({
+  id: '/thi-nghiem-thpt',
+  path: '/thi-nghiem-thpt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThietKeThiNghiemRoute = ThietKeThiNghiemRouteImport.update({
@@ -53,6 +54,11 @@ const VdcRoute = VdcRouteImport.update({
   path: '/vdc',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MoPhongIndexRoute = MoPhongIndexRouteImport.update({
+  id: '/mo-phong_/',
+  path: '/mo-phong/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MoPhongSplatRoute = MoPhongSplatRouteImport.update({
   id: '/mo-phong_/$',
   path: '/mo-phong/$',
@@ -62,76 +68,83 @@ const MoPhongSplatRoute = MoPhongSplatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cong-thuc': typeof CongThucRoute
-  '/mo-phong': typeof MoPhongRoute
   '/tai-lieu': typeof TaiLieuRoute
   '/thi-nghiem-kinh-dien': typeof ThiNghiemKinhDienRoute
+  '/thi-nghiem-thpt': typeof ThiNghiemThptRoute
   '/thiet-ke-thi-nghiem': typeof ThietKeThiNghiemRoute
   '/vdc': typeof VdcRoute
   '/mo-phong/$': typeof MoPhongSplatRoute
+  '/mo-phong/': typeof MoPhongIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cong-thuc': typeof CongThucRoute
-  '/mo-phong': typeof MoPhongRoute
   '/tai-lieu': typeof TaiLieuRoute
   '/thi-nghiem-kinh-dien': typeof ThiNghiemKinhDienRoute
+  '/thi-nghiem-thpt': typeof ThiNghiemThptRoute
   '/thiet-ke-thi-nghiem': typeof ThietKeThiNghiemRoute
   '/vdc': typeof VdcRoute
   '/mo-phong/$': typeof MoPhongSplatRoute
+  '/mo-phong': typeof MoPhongIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/cong-thuc': typeof CongThucRoute
-  '/mo-phong': typeof MoPhongRoute
   '/tai-lieu': typeof TaiLieuRoute
   '/thi-nghiem-kinh-dien': typeof ThiNghiemKinhDienRoute
+  '/thi-nghiem-thpt': typeof ThiNghiemThptRoute
   '/thiet-ke-thi-nghiem': typeof ThietKeThiNghiemRoute
   '/vdc': typeof VdcRoute
   '/mo-phong_/$': typeof MoPhongSplatRoute
+  '/mo-phong_/': typeof MoPhongIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/cong-thuc'
-    | '/mo-phong'
     | '/tai-lieu'
     | '/thi-nghiem-kinh-dien'
+    | '/thi-nghiem-thpt'
     | '/thiet-ke-thi-nghiem'
     | '/vdc'
     | '/mo-phong/$'
+    | '/mo-phong/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/cong-thuc'
-    | '/mo-phong'
     | '/tai-lieu'
     | '/thi-nghiem-kinh-dien'
+    | '/thi-nghiem-thpt'
     | '/thiet-ke-thi-nghiem'
     | '/vdc'
     | '/mo-phong/$'
+    | '/mo-phong'
   id:
     | '__root__'
     | '/'
     | '/cong-thuc'
-    | '/mo-phong'
     | '/tai-lieu'
     | '/thi-nghiem-kinh-dien'
+    | '/thi-nghiem-thpt'
     | '/thiet-ke-thi-nghiem'
     | '/vdc'
     | '/mo-phong_/$'
+    | '/mo-phong_/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CongThucRoute: typeof CongThucRoute
-  MoPhongRoute: typeof MoPhongRoute
   TaiLieuRoute: typeof TaiLieuRoute
   ThiNghiemKinhDienRoute: typeof ThiNghiemKinhDienRoute
+  ThiNghiemThptRoute: typeof ThiNghiemThptRoute
   ThietKeThiNghiemRoute: typeof ThietKeThiNghiemRoute
   VdcRoute: typeof VdcRoute
   MoPhongSplatRoute: typeof MoPhongSplatRoute
+  MoPhongIndexRoute: typeof MoPhongIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -150,13 +163,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CongThucRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/mo-phong': {
-      id: '/mo-phong'
-      path: '/mo-phong'
-      fullPath: '/mo-phong'
-      preLoaderRoute: typeof MoPhongRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/tai-lieu': {
       id: '/tai-lieu'
       path: '/tai-lieu'
@@ -169,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/thi-nghiem-kinh-dien'
       fullPath: '/thi-nghiem-kinh-dien'
       preLoaderRoute: typeof ThiNghiemKinhDienRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thi-nghiem-thpt': {
+      id: '/thi-nghiem-thpt'
+      path: '/thi-nghiem-thpt'
+      fullPath: '/thi-nghiem-thpt'
+      preLoaderRoute: typeof ThiNghiemThptRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/thiet-ke-thi-nghiem': {
@@ -185,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VdcRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mo-phong_/': {
+      id: '/mo-phong_/'
+      path: '/mo-phong'
+      fullPath: '/mo-phong/'
+      preLoaderRoute: typeof MoPhongIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mo-phong_/$': {
       id: '/mo-phong_/$'
       path: '/mo-phong/$'
@@ -198,12 +218,13 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CongThucRoute: CongThucRoute,
-  MoPhongRoute: MoPhongRoute,
   TaiLieuRoute: TaiLieuRoute,
   ThiNghiemKinhDienRoute: ThiNghiemKinhDienRoute,
+  ThiNghiemThptRoute: ThiNghiemThptRoute,
   ThietKeThiNghiemRoute: ThietKeThiNghiemRoute,
   VdcRoute: VdcRoute,
   MoPhongSplatRoute: MoPhongSplatRoute,
+  MoPhongIndexRoute: MoPhongIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

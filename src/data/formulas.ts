@@ -26,6 +26,7 @@ export interface PhysicsFormula {
   domain: FormulaDomain;
   topic: string;
   expression: string;
+  siUnit: string;
   dimension: string;
   meaning: string;
   variables: { symbol: string; name: string; unit: string }[];
@@ -57,6 +58,7 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
     domain: "Cơ học",
     topic: "Động học",
     expression: "v = v₀ + a·t",
+    siUnit: "m/s",
     dimension: "[L·T⁻¹] = [L·T⁻¹] + [L·T⁻²]·[T]",
     meaning:
       "Xác định vận tốc của chất điểm tại thời điểm t khi chuyển động với gia tốc a không đổi.",
@@ -78,9 +80,9 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
         { symbol: "t", label: "Thời gian (t)", unit: "s", defaultVal: 4, min: 0 },
       ],
       calcFormula: (vals) => {
-        const v0 = vals.v0 ?? 0;
-        const a = vals.a ?? 0;
-        const t = Math.max(0, vals.t ?? 0);
+        const v0 = vals["v0"] ?? 0;
+        const a = vals["a"] ?? 0;
+        const t = Math.max(0, vals["t"] ?? 0);
         const res = v0 + a * t;
         return {
           result: res,
@@ -97,6 +99,7 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
     domain: "Cơ học",
     topic: "Động lực học",
     expression: "F = m·a",
+    siUnit: "N",
     dimension: "[N] = [M]·[L·T⁻²]",
     meaning:
       "Gia tốc của một vật tỉ lệ thuận với hợp lực tác dụng và tỉ lệ nghịch với khối lượng của vật.",
@@ -115,8 +118,8 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
         { symbol: "a", label: "Gia tốc (a)", unit: "m/s²", defaultVal: 4.0 },
       ],
       calcFormula: (vals) => {
-        const m = Math.max(0.01, vals.m ?? 1);
-        const a = vals.a ?? 0;
+        const m = Math.max(0.01, vals["m"] ?? 1);
+        const a = vals["a"] ?? 0;
         const res = m * a;
         return {
           result: res,
@@ -133,6 +136,7 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
     domain: "Cơ học",
     topic: "Năng lượng",
     expression: "Wđ = ½·m·v²",
+    siUnit: "J",
     dimension: "[J] = [M]·[L²·T⁻²]",
     meaning: "Năng lượng vật có được do đang chuyển động, luôn mang giá trị không âm.",
     variables: [
@@ -148,8 +152,8 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
         { symbol: "v", label: "Vận tốc (v)", unit: "m/s", defaultVal: 10 },
       ],
       calcFormula: (vals) => {
-        const m = Math.max(0, vals.m ?? 0);
-        const v = vals.v ?? 0;
+        const m = Math.max(0, vals["m"] ?? 0);
+        const v = vals["v"] ?? 0;
         const res = 0.5 * m * v * v;
         return {
           result: res,
@@ -166,6 +170,7 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
     domain: "Dao động",
     topic: "Dao động điều hòa",
     expression: "T = 2π·√(m / k)",
+    siUnit: "s",
     dimension: "[T] = √([M] / [M·T⁻²]) = [T]",
     meaning: "Chu kỳ dao động điều hòa riêng của con lắc lò xo không ma sát.",
     variables: [
@@ -181,8 +186,8 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
         { symbol: "k", label: "Độ cứng (k)", unit: "N/m", defaultVal: 100, min: 0.1 },
       ],
       calcFormula: (vals) => {
-        const m = Math.max(0.01, vals.m ?? 0.4);
-        const k = Math.max(0.1, vals.k ?? 100);
+        const m = Math.max(0.01, vals["m"] ?? 0.4);
+        const k = Math.max(0.1, vals["k"] ?? 100);
         const res = 2 * Math.PI * Math.sqrt(m / k);
         return {
           result: res,
@@ -199,6 +204,7 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
     domain: "Sóng",
     topic: "Sóng cơ học",
     expression: "λ = v / f = v·T",
+    siUnit: "m",
     dimension: "[L] = [L·T⁻¹] / [T⁻¹]",
     meaning: "Quãng đường sóng truyền đi được trong một chu kỳ dao động.",
     variables: [
@@ -215,8 +221,8 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
         { symbol: "f", label: "Tần số (f)", unit: "Hz", defaultVal: 680, min: 0.01 },
       ],
       calcFormula: (vals) => {
-        const v = Math.max(0.01, vals.v ?? 340);
-        const f = Math.max(0.01, vals.f ?? 680);
+        const v = Math.max(0.01, vals["v"] ?? 340);
+        const f = Math.max(0.01, vals["f"] ?? 680);
         const res = v / f;
         return {
           result: res,
@@ -233,6 +239,7 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
     domain: "Quang học",
     topic: "Giao thoa ánh sáng",
     expression: "i = (λ·D) / a",
+    siUnit: "mm",
     dimension: "[mm] = ([μm]·[m]) / [mm]",
     meaning: "Khoảng cách giữa hai vân sáng (hoặc hai vân tối) liên tiếp trên màn quan sát.",
     variables: [
@@ -259,9 +266,9 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
         { symbol: "a", label: "Khoảng cách 2 khe (a)", unit: "mm", defaultVal: 1.2, min: 0.1 },
       ],
       calcFormula: (vals) => {
-        const l = vals.lambdaUm ?? 0.6;
-        const D = vals.D ?? 2.0;
-        const a = Math.max(0.05, vals.a ?? 1.2);
+        const l = vals["lambdaUm"] ?? 0.6;
+        const D = vals["D"] ?? 2.0;
+        const a = Math.max(0.05, vals["a"] ?? 1.2);
         const res = (l * D) / a;
         return {
           result: res,
@@ -278,6 +285,7 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
     domain: "Điện học",
     topic: "Dòng điện không đổi",
     expression: "I = E / (R_N + r)",
+    siUnit: "A",
     dimension: "[A] = [V] / [Ω]",
     meaning:
       "Cường độ dòng điện chạy trong mạch kín tỉ lệ thuận với suất điện động và tỉ lệ nghịch với điện trở toàn phần.",
@@ -296,9 +304,9 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
         { symbol: "r", label: "Điện trở trong (r)", unit: "Ω", defaultVal: 1, min: 0.01 },
       ],
       calcFormula: (vals) => {
-        const E = vals.E ?? 0;
-        const RN = Math.max(0, vals.RN ?? 0);
-        const r = Math.max(0.01, vals.r ?? 1);
+        const E = vals["E"] ?? 0;
+        const RN = Math.max(0, vals["RN"] ?? 0);
+        const r = Math.max(0.01, vals["r"] ?? 1);
         const res = E / (RN + r);
         return {
           result: res,
@@ -315,6 +323,7 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
     domain: "Nhiệt học",
     topic: "Vật lý nhiệt",
     expression: "Q = m·c·ΔT",
+    siUnit: "J",
     dimension: "[J] = [M]·[L²·T⁻²·Θ⁻¹]·[Θ]",
     meaning:
       "Nhiệt lượng cần thiết để làm khối lượng m chất có nhiệt dung riêng c tăng thêm ΔT độ.",
@@ -336,9 +345,9 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
         { symbol: "dT", label: "Độ tăng nhiệt (ΔT)", unit: "K", defaultVal: 50 },
       ],
       calcFormula: (vals) => {
-        const m = Math.max(0, vals.m ?? 2);
-        const c = Math.max(0, vals.c ?? 4180);
-        const dT = vals.dT ?? 50;
+        const m = Math.max(0, vals["m"] ?? 2);
+        const c = Math.max(0, vals["c"] ?? 4180);
+        const dT = vals["dT"] ?? 50;
         const res = m * c * dT;
         return {
           result: res,
@@ -355,6 +364,7 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
     domain: "Chất khí",
     topic: "Chất khí",
     expression: "p·V = n·R·T",
+    siUnit: "Pa",
     dimension: "[Pa]·[m³] = [mol]·[J/(mol·K)]·[K]",
     meaning:
       "Mối liên hệ giữa áp suất, thể tích và nhiệt độ tuyệt đối của một khối lượng khí xác định.",
@@ -384,9 +394,9 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
         },
       ],
       calcFormula: (vals) => {
-        const n = Math.max(0.01, vals.n ?? 1);
-        const T = Math.max(1, vals.T ?? 300);
-        const V = Math.max(0.001, vals.V ?? 0.025);
+        const n = Math.max(0.01, vals["n"] ?? 1);
+        const T = Math.max(1, vals["T"] ?? 300);
+        const V = Math.max(0.001, vals["V"] ?? 0.025);
         const res = (n * 8.314 * T) / V;
         return {
           result: res,
@@ -403,6 +413,7 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
     domain: "Từ trường",
     topic: "Từ trường",
     expression: "F = B·I·L·sin(α)",
+    siUnit: "N",
     dimension: "[N] = [T]·[A]·[m]",
     meaning:
       "Độ lớn lực từ tác dụng lên đoạn dây dẫn thẳng dài L mang dòng điện I đặt trong từ trường đều B hợp góc α.",
@@ -425,10 +436,10 @@ export const FORMULA_DATABASE: PhysicsFormula[] = [
         { symbol: "alphaDeg", label: "Góc hợp (α)", unit: "°", defaultVal: 90, min: 0 },
       ],
       calcFormula: (vals) => {
-        const B = vals.B ?? 0.4;
-        const I = vals.I ?? 5;
-        const L = vals.L ?? 0.5;
-        const alphaDeg = vals.alphaDeg ?? 90;
+        const B = vals["B"] ?? 0.4;
+        const I = vals["I"] ?? 5;
+        const L = vals["L"] ?? 0.5;
+        const alphaDeg = vals["alphaDeg"] ?? 90;
         const res = B * I * L * Math.sin((alphaDeg * Math.PI) / 180);
         return {
           result: res,

@@ -1,0 +1,8 @@
+node_modules
+.output
+.git
+.site-import
+*.log
+.DS_Store
+.env
+.env.*
