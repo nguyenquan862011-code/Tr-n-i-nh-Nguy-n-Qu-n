@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CongThucRouteImport } from './routes/cong-thuc'
 import { Route as TaiLieuRouteImport } from './routes/tai-lieu'
 import { Route as ThiNghiemKinhDienRouteImport } from './routes/thi-nghiem-kinh-dien'
+import { Route as ThiNghiemThptRouteImport } from './routes/thi-nghiem-thpt'
 import { Route as ThietKeThiNghiemRouteImport } from './routes/thiet-ke-thi-nghiem'
 import { Route as VdcRouteImport } from './routes/vdc'
 import { Route as MoPhongIndexRouteImport } from './routes/mo-phong_.index'
@@ -36,6 +37,11 @@ const TaiLieuRoute = TaiLieuRouteImport.update({
 const ThiNghiemKinhDienRoute = ThiNghiemKinhDienRouteImport.update({
   id: '/thi-nghiem-kinh-dien',
   path: '/thi-nghiem-kinh-dien',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ThiNghiemThptRoute = ThiNghiemThptRouteImport.update({
+  id: '/thi-nghiem-thpt',
+  path: '/thi-nghiem-thpt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ThietKeThiNghiemRoute = ThietKeThiNghiemRouteImport.update({
@@ -64,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/cong-thuc': typeof CongThucRoute
   '/tai-lieu': typeof TaiLieuRoute
   '/thi-nghiem-kinh-dien': typeof ThiNghiemKinhDienRoute
+  '/thi-nghiem-thpt': typeof ThiNghiemThptRoute
   '/thiet-ke-thi-nghiem': typeof ThietKeThiNghiemRoute
   '/vdc': typeof VdcRoute
   '/mo-phong/$': typeof MoPhongSplatRoute
@@ -74,6 +81,7 @@ export interface FileRoutesByTo {
   '/cong-thuc': typeof CongThucRoute
   '/tai-lieu': typeof TaiLieuRoute
   '/thi-nghiem-kinh-dien': typeof ThiNghiemKinhDienRoute
+  '/thi-nghiem-thpt': typeof ThiNghiemThptRoute
   '/thiet-ke-thi-nghiem': typeof ThietKeThiNghiemRoute
   '/vdc': typeof VdcRoute
   '/mo-phong/$': typeof MoPhongSplatRoute
@@ -85,6 +93,7 @@ export interface FileRoutesById {
   '/cong-thuc': typeof CongThucRoute
   '/tai-lieu': typeof TaiLieuRoute
   '/thi-nghiem-kinh-dien': typeof ThiNghiemKinhDienRoute
+  '/thi-nghiem-thpt': typeof ThiNghiemThptRoute
   '/thiet-ke-thi-nghiem': typeof ThietKeThiNghiemRoute
   '/vdc': typeof VdcRoute
   '/mo-phong_/$': typeof MoPhongSplatRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
     | '/cong-thuc'
     | '/tai-lieu'
     | '/thi-nghiem-kinh-dien'
+    | '/thi-nghiem-thpt'
     | '/thiet-ke-thi-nghiem'
     | '/vdc'
     | '/mo-phong/$'
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/cong-thuc'
     | '/tai-lieu'
     | '/thi-nghiem-kinh-dien'
+    | '/thi-nghiem-thpt'
     | '/thiet-ke-thi-nghiem'
     | '/vdc'
     | '/mo-phong/$'
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/cong-thuc'
     | '/tai-lieu'
     | '/thi-nghiem-kinh-dien'
+    | '/thi-nghiem-thpt'
     | '/thiet-ke-thi-nghiem'
     | '/vdc'
     | '/mo-phong_/$'
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   CongThucRoute: typeof CongThucRoute
   TaiLieuRoute: typeof TaiLieuRoute
   ThiNghiemKinhDienRoute: typeof ThiNghiemKinhDienRoute
+  ThiNghiemThptRoute: typeof ThiNghiemThptRoute
   ThietKeThiNghiemRoute: typeof ThietKeThiNghiemRoute
   VdcRoute: typeof VdcRoute
   MoPhongSplatRoute: typeof MoPhongSplatRoute
@@ -162,6 +175,13 @@ declare module '@tanstack/react-router' {
       path: '/thi-nghiem-kinh-dien'
       fullPath: '/thi-nghiem-kinh-dien'
       preLoaderRoute: typeof ThiNghiemKinhDienRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thi-nghiem-thpt': {
+      id: '/thi-nghiem-thpt'
+      path: '/thi-nghiem-thpt'
+      fullPath: '/thi-nghiem-thpt'
+      preLoaderRoute: typeof ThiNghiemThptRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/thiet-ke-thi-nghiem': {
@@ -200,6 +220,7 @@ const rootRouteChildren: RootRouteChildren = {
   CongThucRoute: CongThucRoute,
   TaiLieuRoute: TaiLieuRoute,
   ThiNghiemKinhDienRoute: ThiNghiemKinhDienRoute,
+  ThiNghiemThptRoute: ThiNghiemThptRoute,
   ThietKeThiNghiemRoute: ThietKeThiNghiemRoute,
   VdcRoute: VdcRoute,
   MoPhongSplatRoute: MoPhongSplatRoute,

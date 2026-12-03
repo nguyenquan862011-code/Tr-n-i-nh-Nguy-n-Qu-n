@@ -24,6 +24,13 @@ export interface ThptLab {
   procedure: ThptLabStep[];
   expectedResult: string;
   relatedFormula: string;
+  /** Đại lượng học sinh đo trực tiếp trong bài thực hành. */
+  measurementName: string;
+  measurementUnit: string;
+  /** Sai số dụng cụ Δ_dc gợi ý cho phép đo. */
+  defaultInstrumentError: number;
+  /** Chuỗi số liệu minh họa (không thay thế số liệu học sinh tự đo). */
+  sampleReadings: number[];
   relatedLessonPath?: string;
   estimatedMinutes: number;
 }
@@ -70,6 +77,12 @@ export const THPT_LABS: ThptLab[] = [
     expectedResult:
       "Tầm bay xa lớn nhất khi góc ném α = 45°. Hai góc đối xứng quanh 45° (ví dụ 30° và 60°) cho tầm bay xa bằng nhau khi không có lực cản.",
     relatedFormula: "L = v₀²·sin(2α) / g",
+    relatedLessonPath:
+      "lop-10/co-hoc-phan-1/chu-de-2-mo-ta-chuyen-dong/bai-6-chuyen-dong-nem/1-ly-thuyet-chuyen-dong-nem",
+    measurementName: "Tầm bay xa L",
+    measurementUnit: "m",
+    defaultInstrumentError: 0.05,
+    sampleReadings: [33.1, 32.9, 33.2, 33.0, 33.1],
     estimatedMinutes: 20,
   },
   {
@@ -101,6 +114,10 @@ export const THPT_LABS: ThptLab[] = [
     expectedResult:
       "Khi k = 0, cơ năng E không đổi theo thời gian (bảo toàn). Khi có lực cản, cơ năng giảm dần do công của lực cản âm.",
     relatedFormula: "E = Wđ + Wt = ½·m·v² + m·g·h = const",
+    measurementName: "Cơ năng toàn phần E",
+    measurementUnit: "J",
+    defaultInstrumentError: 0.5,
+    sampleReadings: [81.2, 80.8, 81.5, 80.9, 81.1],
     estimatedMinutes: 15,
   },
   {
@@ -140,8 +157,10 @@ export const THPT_LABS: ThptLab[] = [
     expectedResult:
       "Chu kỳ T tỉ lệ thuận với √m và không phụ thuộc vào biên độ A (với dao động nhỏ).",
     relatedFormula: "T = 2π·√(m / k)",
-    relatedLessonPath:
-      "lop-11/dao-dong/chu-de-1-dao-dong-dieu-hoa/bai-1-mo-ta-dao-dong-dieu-hoa/1-ly-thuyet-mo-ta-dao-dong-dieu-hoa",
+    measurementName: "Chu kỳ dao động T",
+    measurementUnit: "s",
+    defaultInstrumentError: 0.001,
+    sampleReadings: [0.398, 0.402, 0.396, 0.4, 0.404],
     estimatedMinutes: 25,
   },
   {
@@ -173,6 +192,12 @@ export const THPT_LABS: ThptLab[] = [
     expectedResult:
       "Xuất hiện các đường hypebol cực đại và cực tiểu xen kẽ. Tăng khoảng cách nguồn làm vân giao thoa thưa hơn.",
     relatedFormula: "Δ = d₂ − d₁ = (k + ½)·λ (cực tiểu) ; Δ = k·λ (cực đại)",
+    relatedLessonPath:
+      "lop-11/song/chu-de-3-giao-thoa-song/bai-1-giao-thoa-song-co/1-ly-thuyet-giao-thoa-song-co",
+    measurementName: "Khoảng vân giao thoa i",
+    measurementUnit: "cm",
+    defaultInstrumentError: 0.01,
+    sampleReadings: [1.2, 1.18, 1.22, 1.19, 1.21],
     estimatedMinutes: 20,
   },
   {
@@ -211,6 +236,10 @@ export const THPT_LABS: ThptLab[] = [
     expectedResult:
       "Tích p·V tỉ lệ thuận với T. Hằng số R tính được xấp xỉ 8,314 J/(mol·K).",
     relatedFormula: "p·V = n·R·T",
+    measurementName: "Hằng số khí R",
+    measurementUnit: "J/(mol·K)",
+    defaultInstrumentError: 0.01,
+    sampleReadings: [8.31, 8.32, 8.3, 8.33, 8.31],
     relatedLessonPath:
       "lop-12/chat-khi/chu-de-1-chat-khi/bai-1-thuyet-dong-hoc-phan-tu-khi-ly-tuong/1-ly-thuyet-thuyet-dong-hoc-phan-tu-khi-ly-tuong",
     estimatedMinutes: 25,
@@ -247,6 +276,10 @@ export const THPT_LABS: ThptLab[] = [
     expectedResult:
       "Cường độ dòng I tỉ lệ nghịch với điện trở toàn phần (R_N + r). Đồ thị I theo 1/(R_N + r) là đường thẳng qua gốc tọa độ.",
     relatedFormula: "I = E / (R_N + r)",
+    measurementName: "Cường độ dòng điện I",
+    measurementUnit: "A",
+    defaultInstrumentError: 0.01,
+    sampleReadings: [2.4, 2.38, 2.41, 2.39, 2.4],
     estimatedMinutes: 20,
   },
   {
@@ -285,6 +318,10 @@ export const THPT_LABS: ThptLab[] = [
     expectedResult:
       "Ảnh thật ngược chiều khi d > f; ảnh ảo cùng chiều khi d < f (thấu kính hội tụ). Thấu kính phân kỳ luôn cho ảnh ảo nhỏ hơn vật.",
     relatedFormula: "1/f = 1/d + 1/d' ; k = d'/d",
+    measurementName: "Tiêu cự thấu kính f",
+    measurementUnit: "cm",
+    defaultInstrumentError: 0.1,
+    sampleReadings: [10.0, 9.9, 10.1, 10.0, 9.8],
     estimatedMinutes: 25,
   },
   {
@@ -323,6 +360,10 @@ export const THPT_LABS: ThptLab[] = [
     expectedResult:
       "Khoảng vân i tỉ lệ thuận với D và tỉ lệ nghịch với a. Bước sóng tính được khớp với giá trị nguồn phát.",
     relatedFormula: "i = λ·D / a",
+    measurementName: "Bước sóng ánh sáng λ",
+    measurementUnit: "μm",
+    defaultInstrumentError: 0.001,
+    sampleReadings: [0.6, 0.604, 0.597, 0.601, 0.598],
     relatedLessonPath:
       "lop-11/song/chu-de-3-giao-thoa-song/bai-2-giao-thoa-anh-sang/1-ly-thuyet-giao-thoa-anh-sang",
     estimatedMinutes: 25,
@@ -360,6 +401,12 @@ export const THPT_LABS: ThptLab[] = [
     expectedResult:
       "Nhiệt độ nước tăng gần tuyến tính theo thời gian đun. Giá trị c đo được xấp xỉ 4180–4200 J/(kg·K).",
     relatedFormula: "Q = m·c·ΔT = P·t  ⇒  c = P·t / (m·ΔT)",
+    relatedLessonPath:
+      "lop-12/nhiet-hoc/chu-de-1-nhiet-hoc/bai-4-nhiet-luong/1-ly-thuyet-nhiet-luong",
+    measurementName: "Nhiệt dung riêng của nước c",
+    measurementUnit: "J/(kg·K)",
+    defaultInstrumentError: 10,
+    sampleReadings: [4190, 4205, 4180, 4210, 4195],
     estimatedMinutes: 30,
   },
 ];

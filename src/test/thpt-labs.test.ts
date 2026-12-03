@@ -9,6 +9,7 @@ import {
 } from "@/lib/thpt-labs";
 import { SIMULATION_DOMAINS } from "@/lib/physics-simulations";
 import { FORMULA_DATABASE } from "@/data/formulas";
+import { getLessonByPath } from "@/data/curriculum";
 
 describe("THPT Physics Labs Catalog (thpt-labs)", () => {
   it("contains valid, uniquely identified labs across grades 10, 11, and 12", () => {
@@ -60,6 +61,33 @@ describe("THPT Physics Labs Catalog (thpt-labs)", () => {
   it("ensures every formula in FORMULA_DATABASE defines a non-empty siUnit", () => {
     for (const formula of FORMULA_DATABASE) {
       expect(formula.siUnit.trim().length).toBeGreaterThan(0);
+    }
+  });
+  it("exposes measurement metadata used by the /thi-nghiem-thpt page", () => {
+    for (const lab of THPT_LABS) {
+      expect(lab.measurementName.trim().length).toBeGreaterThan(0);
+      expect(lab.measurementUnit.trim().length).toBeGreaterThan(0);
+      expect(lab.defaultInstrumentError).toBeGreaterThanOrEqual(0);
+      expect(lab.sampleReadings.length).toBeGreaterThanOrEqual(3);
+      expect(lab.sampleReadings.every((v) => Number.isFinite(v))).toBe(true);
+
+      // Every sample dataset must produce a usable uncertainty report.
+      const stats = computeLabMeasurementStats(lab.sampleReadings, lab.defaultInstrumentError);
+      expect(stats).not.toBeNull();
+      expect(stats!.count).toBe(lab.sampleReadings.length);
+      expect(stats!.relativeErrorPercent).toBeGreaterThan(0);
+      expect(stats!.relativeErrorPercent).toBeLessThan(100);
+    }
+  });
+
+  it("links every relatedLessonPath to a real lesson in the 777-lesson curriculum", () => {
+    const linked = THPT_LABS.filter((l) => l.relatedLessonPath);
+    expect(linked.length).toBeGreaterThanOrEqual(5);
+
+    for (const lab of linked) {
+      const lesson = getLessonByPath(lab.relatedLessonPath!);
+      expect(lesson, `broken relatedLessonPath for ${lab.id}`).toBeDefined();
+      expect(lab.grade).toBe(lesson!.grade);
     }
   });
 });

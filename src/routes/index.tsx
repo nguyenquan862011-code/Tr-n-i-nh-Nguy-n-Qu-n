@@ -186,6 +186,13 @@ const LAB_EXPERIMENTS: FeaturedLabExperiment[] = [
 
 const ECOSYSTEM_MODULES = [
   {
+    to: "/thi-nghiem-thpt" as const,
+    title: "9 Bài thực hành THPT",
+    subtitle: "Lớp 10 · 11 · 12 — mục tiêu, dụng cụ, sai số",
+    accentClass: "text-[#169E7B] dark:text-[#4CE0B3] bg-[#169E7B]/12 border-[#169E7B]/25",
+    icon: GraduationCap,
+  },
+  {
     to: "/thi-nghiem-kinh-dien" as const,
     title: "30 Thí nghiệm Kinh điển",
     subtitle: "Galilei, Newton, Young, Faraday, Einstein",

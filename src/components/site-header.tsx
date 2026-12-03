@@ -16,6 +16,7 @@ import {
   Trophy,
   Home,
   FolderOpen,
+  GraduationCap,
 } from "lucide-react";
 
 interface SiteHeaderProps {
@@ -46,6 +47,12 @@ export function SiteHeader({ currentPath }: SiteHeaderProps) {
   const navLinks = [
     { href: "/", label: "Trang chủ", icon: Home, matchExact: true },
     { href: "/mo-phong", label: "Phòng Lab", icon: FlaskConical, matchExact: true },
+    {
+      href: "/thi-nghiem-thpt",
+      label: "Thực hành THPT",
+      icon: GraduationCap,
+      matchPrefix: "/thi-nghiem-thpt",
+    },
     {
       href: "/mo-phong/$" as const,
       splat: SAMPLE_FIRST_LESSON,
@@ -115,7 +122,12 @@ export function SiteHeader({ currentPath }: SiteHeaderProps) {
                   key={item.label}
                   to={
                     item.href as
-                      "/" | "/mo-phong" | "/thi-nghiem-kinh-dien" | "/cong-thuc" | "/tai-lieu"
+                      | "/"
+                      | "/mo-phong"
+                      | "/thi-nghiem-thpt"
+                      | "/thi-nghiem-kinh-dien"
+                      | "/cong-thuc"
+                      | "/tai-lieu"
                   }
                   className={linkClass}
                 >
@@ -243,9 +255,17 @@ export function SiteHeader({ currentPath }: SiteHeaderProps) {
               <span>Thành tích & Sổ tay</span>
             </button>
             <Link
+              to="/thi-nghiem-thpt"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-1 flex items-center justify-center gap-2 rounded-xl bg-[#5B3FE0] py-2 text-xs font-bold text-white hover:bg-[#7055F0]"
+            >
+              <GraduationCap className="size-4" />
+              <span>9 bài thực hành THPT</span>
+            </Link>
+            <Link
               to="/thiet-ke-thi-nghiem"
               onClick={() => setMobileMenuOpen(false)}
-              className="mt-1 flex items-center justify-center gap-2 rounded-xl bg-[#22B88D] py-2 text-xs font-bold text-[#06241B] hover:bg-[#34D399]"
+              className="flex items-center justify-center gap-2 rounded-xl bg-[#22B88D] py-2 text-xs font-bold text-[#06241B] hover:bg-[#34D399]"
             >
               <FlaskConical className="size-4" />
               <span>Thiết kế Lab & Sai số</span>

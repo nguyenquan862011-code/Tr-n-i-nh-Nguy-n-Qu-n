@@ -11,6 +11,7 @@ import {
   Mail,
   Copy,
   Check,
+  GraduationCap,
 } from "lucide-react";
 import { APP_CONFIG } from "@/lib/config";
 
@@ -69,6 +70,15 @@ export function Footer() {
                 >
                   <Compass className="size-3.5 shrink-0 text-[#4CE0B3]" />
                   <span>Phòng thí nghiệm số 777 bài</span>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/thi-nghiem-thpt"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-[#4CE0B3]"
+                >
+                  <GraduationCap className="size-3.5 shrink-0 text-[#4CE0B3]" />
+                  <span>9 bài thực hành THPT</span>
                 </Link>
               </li>
               <li>
