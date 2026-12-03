@@ -28,7 +28,7 @@ export function getDefaultAudioState(): AudioState {
     autoplayBlocked: false,
     isInLab: false,
     isLoaded: false,
-    currentTrack: APP_CONFIG.backgroundAudio.playlist[0],
+    currentTrack: APP_CONFIG.backgroundAudio.playlist[0]!,
     playlist: APP_CONFIG.backgroundAudio.playlist,
     currentTime: 0,
     duration: 0,
@@ -166,7 +166,7 @@ export class BackgroundAudioManager {
       const idx = targetId ? this.playlist.findIndex((t) => t.id === targetId) : -1;
       if (idx !== -1) {
         this.currentTrackIndex = idx;
-        this.state.currentTrack = this.playlist[idx];
+        this.state.currentTrack = this.playlist[idx]!;
         const audio = this.getAudio();
         if (audio && this.state.currentTrack.src && !this.state.isPlaying) {
           audio.src = this.state.currentTrack.src;
@@ -254,7 +254,7 @@ export class BackgroundAudioManager {
     this.state.playlist = this.playlist;
 
     if (wasCurrent) {
-      const nextTrack = this.getAvailableTracks()[0] || this.playlist[0];
+      const nextTrack = (this.getAvailableTracks()[0] || this.playlist[0])!;
       this.currentTrackIndex = Math.max(
         0,
         this.playlist.findIndex((t) => t.id === nextTrack.id),
@@ -348,7 +348,7 @@ export class BackgroundAudioManager {
         const idx = this.playlist.findIndex((t) => t.id === storedTrackId);
         if (idx !== -1) {
           this.currentTrackIndex = idx;
-          this.state.currentTrack = this.playlist[idx];
+          this.state.currentTrack = this.playlist[idx]!;
         }
       }
 
@@ -501,7 +501,7 @@ export class BackgroundAudioManager {
     if (!audio) return false;
 
     const available = this.getAvailableTracks();
-    const fallback = available[0] || APP_CONFIG.backgroundAudio.playlist[0];
+    const fallback = (available[0] || APP_CONFIG.backgroundAudio.playlist[0])!;
 
     // If active track is unverified/has no file, provide clear notice and play verified fallback
     if (!this.state.currentTrack.isAvailable || !this.state.currentTrack.src) {
@@ -573,9 +573,9 @@ export class BackgroundAudioManager {
   public toggle() {
     if (this.state.isPlaying) {
       this.pause();
-    } else {
-      return this.play();
+      return;
     }
+    return this.play();
   }
 
   /**
@@ -586,7 +586,7 @@ export class BackgroundAudioManager {
     if (idx === -1) return;
 
     this.currentTrackIndex = idx;
-    this.state.currentTrack = this.playlist[idx];
+    this.state.currentTrack = this.playlist[idx]!;
 
     try {
       localStorage.setItem(APP_CONFIG.backgroundAudio.storageKeyTrack, trackId);
@@ -595,7 +595,7 @@ export class BackgroundAudioManager {
     }
 
     const available = this.getAvailableTracks();
-    const fallback = available[0] || APP_CONFIG.backgroundAudio.playlist[0];
+    const fallback = (available[0] || APP_CONFIG.backgroundAudio.playlist[0])!;
 
     if (!this.state.currentTrack.isAvailable || !this.state.currentTrack.src) {
       this.state.trackNotice = `Bài "${this.state.currentTrack.title}" chưa có tệp được xác minh giấy phép bản quyền. Vui lòng chọn bài đã có tệp được cấp phép mở.`;
@@ -633,10 +633,10 @@ export class BackgroundAudioManager {
       const available = this.getAvailableTracks();
       const pool = available.length > 0 ? available : this.playlist;
       const nextIdx = Math.floor(Math.random() * pool.length);
-      this.selectTrack(pool[nextIdx].id);
+      this.selectTrack(pool[nextIdx]!.id);
     } else {
       const nextIdx = (this.currentTrackIndex + 1) % this.playlist.length;
-      this.selectTrack(this.playlist[nextIdx].id);
+      this.selectTrack(this.playlist[nextIdx]!.id);
     }
   }
 
@@ -649,7 +649,7 @@ export class BackgroundAudioManager {
       return;
     }
     const prevIdx = (this.currentTrackIndex - 1 + this.playlist.length) % this.playlist.length;
-    this.selectTrack(this.playlist[prevIdx].id);
+    this.selectTrack(this.playlist[prevIdx]!.id);
   }
 
   /**
@@ -674,7 +674,7 @@ export class BackgroundAudioManager {
   public cycleRepeatMode() {
     const modes: Array<"off" | "all" | "one"> = ["off", "all", "one"];
     const current = modes.indexOf(this.state.repeatMode);
-    const next = modes[(current + 1) % modes.length];
+    const next = modes[(current + 1) % modes.length]!;
     this.state.repeatMode = next;
     try {
       localStorage.setItem(APP_CONFIG.backgroundAudio.storageKeyRepeat, next);

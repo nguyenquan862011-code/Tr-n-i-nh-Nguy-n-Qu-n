@@ -20,6 +20,9 @@ jobs:
       - name: Install
         run: npm ci --legacy-peer-deps || npm i --legacy-peer-deps
 
+      - name: Typecheck
+        run: npx tsc --noEmit
+
       - name: Test
         run: npx vitest run
 

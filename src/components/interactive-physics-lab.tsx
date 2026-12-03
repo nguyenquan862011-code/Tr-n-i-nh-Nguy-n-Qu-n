@@ -387,13 +387,13 @@ export function InteractivePhysicsLab({
               <ProjectileSvg summary={projectileData} simTime={simTime} />
             )}
             {domainId === "dao-dong-song" && springData && (
-              <SpringSvg summary={springData} simTime={simTime} A={activeParams.A ?? 10} />
+              <SpringSvg summary={springData} simTime={simTime} A={activeParams["A"] ?? 10} />
             )}
             {domainId === "nhiet-hoc" && gasData && (
               <IdealGasSvg
                 summary={gasData}
-                T={activeParams.T ?? 300}
-                V={activeParams.V ?? 25}
+                T={activeParams["T"] ?? 300}
+                V={activeParams["V"] ?? 25}
                 simTime={simTime}
               />
             )}
@@ -401,7 +401,7 @@ export function InteractivePhysicsLab({
               <CircuitSvg summary={circuitData} params={activeParams} />
             )}
             {domainId === "quang-hoc" && lensData && (
-              <ThinLensSvg summary={lensData} hObj={activeParams.h ?? 4} />
+              <ThinLensSvg summary={lensData} hObj={activeParams["h"] ?? 4} />
             )}
           </div>
 
@@ -926,7 +926,7 @@ function CircuitSvg({
   summary: ReturnType<typeof computeCircuitPhysics>;
   params: Record<string, number>;
 }) {
-  const isParallel = (params.mode ?? 0) >= 0.5;
+  const isParallel = (params["mode"] ?? 0) >= 0.5;
   return (
     <svg viewBox="0 0 460 195" className="w-full h-52 physics-raw">
       <rect
@@ -942,10 +942,10 @@ function CircuitSvg({
       {/* Source */}
       <circle cx="70" cy="95" r="20" fill="#181F4A" stroke="#4CE0B3" strokeWidth="2" />
       <text x="53" y="99" fill="#4CE0B3" fontSize="10" fontFamily="monospace">
-        {params.E ?? 12}V
+        {params["E"] ?? 12}V
       </text>
       <text x="52" y="130" fill="#9AA2CC" fontSize="9" fontFamily="monospace">
-        r={params.r ?? 2}Ω
+        r={params["r"] ?? 2}Ω
       </text>
       {isParallel ? (
         <>
@@ -954,22 +954,22 @@ function CircuitSvg({
           <line x1="160" y1="90" x2="300" y2="90" stroke="#7D65F6" strokeWidth="1.5" />
           <rect x="195" y="26" width="70" height="24" rx="4" fill="#1B214D" stroke="#A794FF" />
           <text x="206" y="42" fill="#FFFFFF" fontSize="10" fontFamily="monospace">
-            R₁={params.R1 ?? 4}Ω
+            R₁={params["R1"] ?? 4}Ω
           </text>
           <rect x="195" y="78" width="70" height="24" rx="4" fill="#1B214D" stroke="#4CE0B3" />
           <text x="206" y="94" fill="#FFFFFF" fontSize="10" fontFamily="monospace">
-            R₂={params.R2 ?? 6}Ω
+            R₂={params["R2"] ?? 6}Ω
           </text>
         </>
       ) : (
         <>
           <rect x="130" y="26" width="75" height="24" rx="4" fill="#1B214D" stroke="#A794FF" />
           <text x="142" y="42" fill="#FFFFFF" fontSize="10" fontFamily="monospace">
-            R₁={params.R1 ?? 4}Ω
+            R₁={params["R1"] ?? 4}Ω
           </text>
           <rect x="255" y="26" width="75" height="24" rx="4" fill="#1B214D" stroke="#4CE0B3" />
           <text x="267" y="42" fill="#FFFFFF" fontSize="10" fontFamily="monospace">
-            R₂={params.R2 ?? 6}Ω
+            R₂={params["R2"] ?? 6}Ω
           </text>
         </>
       )}

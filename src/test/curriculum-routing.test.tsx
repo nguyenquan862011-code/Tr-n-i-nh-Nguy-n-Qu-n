@@ -39,6 +39,6 @@ describe("Curriculum data & dynamic routing", () => {
   it("supports real-time search across lessons", () => {
     const results = searchLessons("giao thoa");
     expect(results.length).toBeGreaterThan(0);
-    expect(results[0].simulationUrl).toContain("giao-thoa");
+    expect(results[0]!.simulationUrl).toContain("giao-thoa");
   });
 });

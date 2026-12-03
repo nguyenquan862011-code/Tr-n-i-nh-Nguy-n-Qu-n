@@ -218,14 +218,14 @@ export function WaveInterferenceExperiment() {
 
       const data = imgData.data;
       for (let i = 0; i < 30000; i++) {
-        const raw = (a[i] * cosW + b[i] * sinW) * ampGain;
+        const raw = (a[i]! * cosW + b[i]! * sinW) * ampGain;
         const amp = (Math.max(-1, Math.min(1, raw)) + 1) * 127.5;
         const colorIdx = Math.max(0, Math.min(255, amp | 0));
         const pOffset = colorIdx * 3;
         const dOffset = i * 4;
-        data[dOffset] = palette[pOffset];
-        data[dOffset + 1] = palette[pOffset + 1];
-        data[dOffset + 2] = palette[pOffset + 2];
+        data[dOffset] = palette[pOffset]!;
+        data[dOffset + 1] = palette[pOffset + 1]!;
+        data[dOffset + 2] = palette[pOffset + 2]!;
         data[dOffset + 3] = 255;
       }
 
